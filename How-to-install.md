@@ -3,7 +3,7 @@
 ## Download
 Conduit is avaiable via pip.
 
-To install it, simply run `pip install conduit`
+To install it, simply run `pip install conduit` or `pip install -i https://test.pypi.org/simple/ conduit`
 
 ## Setup
 Conduit needs a minecraft server that has been setup already.
