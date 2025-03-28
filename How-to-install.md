@@ -29,7 +29,7 @@ After all the server has been setup Conduit will save them and start polling for
 
 Make sure to check the config.json file to assert everything has been setup correctly and to personalize it even more!
  
-## First test
+## Test
 To assert everything is working you can try to join the server and send some messages and check if they are also printed in the Conduit console.
 You can also replace the `main.py` file with on of the examples and see if everything works as intended.
 
