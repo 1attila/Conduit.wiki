@@ -160,7 +160,7 @@ To see what permissions are and how they works exactly look at their specific wi
 
 #### Command name, checks, perms, docs and aliases
 
-If you want to personalize your command further you can do that by using the `command()` of the `plugins` module method before the command, like the normal `command()` decorator:
+If you want to personalize your command further you can do that by using the `command()` of the `plugins` module method before the command, like the normal `command` decorator:
 
 ```python
 from mconduit import plugins, text, Context
