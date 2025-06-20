@@ -117,9 +117,15 @@ As you can see the only thing you need to do is adding the parameter into your f
 
 Conduit matches and casts the parameter already for you.
 
-It's also very flexible and can work with lists of variable length and default parameters togheter!
+It's also very flexible and can work with lists of variable length and default parameters togheter like this:
+```python
+@plugins.command
+def t1(self, ctx: Context, arg1: str="a", arg2: List[str]=[], arg3: str="b"):
+    print(arg1, arg2, arg3)
+```
 
-Conduit also provides some useful types: `Flag` and `Range`. Their name it's pretty 
+Conduit also provides some useful types: `Flag` and `Range`. Their name it's pretty self-explanatory.
+
 #### Subcommands
 
 If you want to create a subcommand you can still use the `command` decorator like so:
