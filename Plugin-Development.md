@@ -56,9 +56,9 @@ Conduit is smart enough find and create an istance of your plugin.
 > [!NOTE]
 > If you want to define your own `__init__` method, you can only use these parameters:
 >
-> `def __init__(self, manager: "PluginManager", metadata: Dict, lang: Optional["Lang"]) -> "Plugin"`
+> `def __init__(self, manager, metadata, lang) -> "Plugin"`
 >
-> and you must call `super().__init__(manager, metadata)` in it.
+> and you must call `super().__init__(manager, metadata, lang)` in it.
 
 ### Commands creation
 
