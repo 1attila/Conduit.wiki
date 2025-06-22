@@ -130,6 +130,9 @@ Conduit also provides some useful types: `Flag` and `Range`. Their name it's pre
 
 If you want to create a subcommand you can still use the `command` decorator like so:
 ```python
+from mconduit import plugins, text, Context
+
+
 class MyFirstPlugin(plugins.Plugin):
     
     @plugins.command
@@ -188,6 +191,94 @@ Let's break this down:
 - the name provided as argument is the new command name that will be used to invoke the command (and it's not `_test` anymore)
 - aliases it's an array of names that can be used to call the command
 - checks contains all the checks that the user must match to invoke the command (in this case it must be an owner)
+
+### Events
+Conduit is also able to retrieve and dispatch events!
+
+There are many events you can find in `event.py` inside `mconduit` folder.
+
+This is a simple example on how to link a function to an event:
+
+```python
+from mconduit import plugins, Context
+
+
+class MyFirstPlugin(plugins.Plugin):
+    
+    @plugins.event
+    def on_player_join(self, ctx: Context):
+        ctx.reply("Hello!")
+```
+
+When the event is not specified it's always the name of the function (like commands), but you can specify it like so:
+
+```python
+from mconduit import plugins, Context, Event
+
+
+class MyFirstPlugin(plugins.Plugin):
+    
+    @plugins.event(event=Event.PlayerJoin)
+    def greet(self, ctx: Context):
+        ctx.reply("Hello!")
+```
+
+Note that there are three type of events:
+- Player events: the ones we just saw
+- Server events: server start/stop
+- Conduit events: conduit start/stop
+
+Based on the type of the event, the function you want to link must have different parameters:
+
+- Player events: Context
+- Server evenst: Server
+- Conduit events: Handler
+
+Here there are a couple examples:
+
+```python
+from mconduit import plugins, Context, Event, Handler, Server
+
+
+class MyFirstPlugin(plugins.Plugin):
+
+    # Player Event
+    @plugins.event(Event.PlayerDeath)
+    def on_death(self, ctx: Context):
+        print("Player death")
+
+    # Conduit Event
+    @plugins.event(Event.ConduitStart)
+    def on_cstart(self, ctx: Handler):
+        print("Conduit start")
+
+    # Server Event
+    @plugins.event(Event.ServerStart)
+    def on_sstart(self, ctx: Server):
+        print("Server start")
+```
+
+Note that you can link multiple functions with the same event:
+
+```python
+from mconduit import plugins, Context, Event
+
+
+class MyFirstPlugin(plugins.Plugin):
+
+    def __init__(self, manager, metadata, lang) -> "MyFirstPlugin":
+
+        self.__online_players = []
+        super().__init__(manager, metadata, lang)
+    
+    @plugins.event(event=Event.PlayerJoin)
+    def greet(self, ctx: Context):
+        ctx.reply("Hello!")
+
+    @plugins.event(event=Event.PlayerJoin)
+    def add_online_players(self, ctx: Context):
+        self.__online_players.append(ctx.player)
+```
 
 ### Publish your plugin
 When you plugin is ready you can publish it on the Catalogue!
