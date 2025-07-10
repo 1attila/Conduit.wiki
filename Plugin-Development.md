@@ -9,6 +9,13 @@ A plugin requires 2 things:
 - `metadata.json`: contains the name, description, authors, versions etc
 - code: python files that contains the code
 
+> [!NOTE]
+> The `conduit_dev` plugin can setup these files directly for you with a single command!
+>
+> - Install it with ```!!plugin install conduit_dev``` in-game or ```handler.download-plugin conduit_dev``` from the console
+>
+> - Join the server in which the plugin is active and type ```!! cdev generate <plugin-name>```
+
 ### Configure metadata.json
 Copy this and paste it into metadata.json:
 ```json
@@ -279,6 +286,11 @@ class MyFirstPlugin(plugins.Plugin):
     def add_online_players(self, ctx: Context):
         self.__online_players.append(ctx.player)
 ```
+
+### Even more...
+What it's shown here are just the most important features for plugins, but it's not even 1/10 of what you can do!
+Conduit also provides APIs to load custom settings, manage persistant variables, communicate between other plugins, execute any type of command, fetch a lot of data and a lot more only with a single line of code each!
+I encorage you to look at the full wiki to get a good idea of what you can do!
 
 ### Publish your plugin
 When you plugin is ready you can publish it on the Catalogue!
