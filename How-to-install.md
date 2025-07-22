@@ -66,9 +66,9 @@ Congratulations! Now everything should be setup. If you get any error, please ch
 ## What do to next
 Now that you have installed Conduit you can do many stuffs like:
 
-- Inspect lots of Conduit classes and server properties directly from the Cli
-- Download some external plugin and load it in-game
+- Inspect lots of Conduit classes and server properties directly from the Cli (try with `?` or `help`)
 - Get some help by typing `!! help` in-game
+- Download some external plugin and load it in-game
 - Code your own plugins with the Conduis APIs
 
 ## Help
